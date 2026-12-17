@@ -20,8 +20,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             LittleLemonTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    Onboarding(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
