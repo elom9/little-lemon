@@ -1,5 +1,7 @@
 package com.example.littlelemon
 
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,25 +21,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.runtime.saveable.rememberSaveable
-
-
-// Couleurs de la maquette Figma
-private val Primary1 = Color(0xFF495E57) // vert
-private val Primary2 = Color(0xFFF4CE14) // jaune
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.example.littlelemon.ui.theme.Primary1
+import com.example.littlelemon.ui.theme.Primary2
 
 @Composable
-fun Onboarding(modifier: Modifier = Modifier) {
+fun Onboarding(navController: NavHostController, modifier: Modifier = Modifier) {
+
+    val context = LocalContext.current
     // remember + mutableStateOf : la valeur survit aux recompositions
     var firstName by rememberSaveable { mutableStateOf("") }
     var lastName by rememberSaveable { mutableStateOf("") }
@@ -112,7 +116,27 @@ fun Onboarding(modifier: Modifier = Modifier) {
         // 5. Bouton d'inscription
 
         Button(
-            onClick = {/* la validation viendra dans l'exercice suivant */},
+            onClick = {
+                if (firstName.isBlank() || lastName.isBlank() || email.isBlank()) {
+                    Toast.makeText(
+                        context,
+                        "L'enregistrement n'a pas abouti. Veuillez saisir toutes les données.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                } else {
+                    context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                        .edit()
+                        .putString("firstName", firstName.trim())
+                        .putString("lastName", lastName.trim())
+                        .putString("email", email.trim())
+                        .apply()
+                    Toast.makeText(context, "Enregistrement réussi !", Toast.LENGTH_SHORT).show()
+                    // On va sur Home et on retire Onboarding de la pile
+                    navController.navigate(Home.route) {
+                        popUpTo(Onboarding.route) { inclusive = true }
+                    }
+                }
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
@@ -162,5 +186,5 @@ private fun LabeledTextField(
 @Preview(showBackground = true)
 @Composable
 fun OnboardingPreview(){
-    Onboarding()
+    Onboarding(rememberNavController())
 }
