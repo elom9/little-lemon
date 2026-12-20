@@ -9,3 +9,6 @@ val Pink80 = Color(0xFFEFB8C8)
 val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
+val Primary1 = Color(0xFF495E57)   // vert
+val Primary2 = Color(0xFFF4CE14)   // yellow
+val Highlight1 = Color(0xFFEDEFEE) // gris clair
