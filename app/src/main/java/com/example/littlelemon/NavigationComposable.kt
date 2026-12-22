@@ -5,14 +5,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.navigation.NavController
-import androidx.navigation.compose.NavHost
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 
 
 @Composable
-fun MyNavigation(navController: NavHostController, modifier: Modifier = Modifier ) {
+fun MyNavigation(navController: NavHostController, database: AppDatabase, modifier: Modifier = Modifier ) {
 
     val context = LocalContext.current
 
@@ -30,7 +29,7 @@ fun MyNavigation(navController: NavHostController, modifier: Modifier = Modifier
         modifier = modifier
     ) {
         composable(Onboarding.route) { Onboarding(navController) }
-        composable(Home.route) { Home(navController) }
+        composable(Home.route) { Home(navController, database) }
         composable(Profile.route) { Profile(navController) }
     }
 
