@@ -69,9 +69,10 @@ fun Home(navController: NavHostController, database: AppDatabase) {
     // Catégorie choisie : null = aucune (on montre tous les plats)
     var selectedCategory by rememberSaveable { mutableStateOf<String?>(null) }
 
-    // Catégories uniques, calculées depuis TOUS les plats
-    // (pas depuis la liste filtrée, sinon les boutons disparaîtraient en cherchant)
-    val categories = menuItems.map { it.category }.distinct()
+    // Catégories de base, dans l'ordre de la maquette, puis celles venues du serveur
+    // (distinct() supprime les doublons et garde le premier ordre rencontré)
+    val baseCategories = listOf("starters", "mains", "desserts", "drinks")
+    val categories = (baseCategories + menuItems.map { it.category }).distinct()
 
     // Deux filtres enchaînés : chacun renvoie une nouvelle liste
     val filteredItems = menuItems
